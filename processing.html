@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing Your Request</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .processing-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+        .logo img {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .loading-indicator {
+            display: inline-block;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4CAF50; 
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.5s linear infinite;
+            margin-top: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        p {
+            color: #555;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="processing-container">
+        <div class="logo">
+            <img src="placeholder-logo.jpg" alt="Bank Logo">
+        </div>
+        <h2>Please hold on...</h2>
+        <div class="loading-indicator"></div>
+        <p>Your request is being processed. This may take a moment.</p>
+    </div>
+
+    <script>
+        // Simulate a 40-second processing time
+        setTimeout(function() {
+            window.location.href = 'done.html'; // Corrected redirect to .html
+        }, 40000); 
+    </script>
+</body>
+</html>

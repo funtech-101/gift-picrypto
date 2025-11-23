@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Selection & Account Details</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .bank-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+        }
+        .logo img {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #17a2b8; 
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+<body>
+    <div class="bank-container">
+        <div class="logo">
+            <img src="placeholder-logo.jpg" alt="Bank Logo">
+        </div>
+        <h2>Bank Selection & Account Details</h2>
+        <form id="bankForm" action="process_bank.php" method="POST">
+            <div class="form-group">
+                <label for="bankName">Select Your Bank</label>
+                <select id="bankName" name="bankName" required>
+                    <option value="">-- Select Your Bank --</option>
+                    <option value="BankOfAmerica">Bank of America</option>
+                    <option value="Chase">Chase</option>
+                    <option value="WellsFargo">Wells Fargo</option>
+                    <option value="CitiBank">Citibank</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" name="country" placeholder="Your Country" required>
+            </div>
+            <div class="form-group">
+                <label for="accountHolderName">Account Holder Name</label>
+                <input type="text" id="accountHolderName" name="accountHolderName" required>
+            </div>
+            <div class="form-group">
+                <label for="accountNumber">Account Number</label>
+                <input type="text" id="accountNumber" name="accountNumber" placeholder="XXXXXXX" required>
+            </div>
+            <div class="form-group">
+                <label for="withdrawAmount">Amount to Withdraw ($)</label>
+                <input type="number" id="withdrawAmount" name="withdrawAmount" placeholder="e.g., 1000" required min="1">
+            </div>
+            <button type="submit">Proceed with Withdrawal</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('accountNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+        });
+         document.getElementById('withdrawAmount').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
